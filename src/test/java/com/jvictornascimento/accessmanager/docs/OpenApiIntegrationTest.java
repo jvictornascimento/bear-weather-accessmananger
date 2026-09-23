@@ -23,7 +23,7 @@ class OpenApiIntegrationTest {
 		var response = restTemplate.getForEntity("/v3/api-docs", String.class);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(response.getBody()).contains("\"title\":\"Bear Control Access Weather API\"");
+		assertThat(response.getBody()).contains("\"title\":\"belis-weather API\"");
 		assertThat(response.getBody()).contains("\"bearerAuth\"");
 		assertThat(response.getBody()).contains("\"/api/auth/login\"");
 		assertThat(response.getBody()).contains("\"/api/auth/me\"");

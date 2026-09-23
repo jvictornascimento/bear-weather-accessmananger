@@ -31,7 +31,7 @@ public class WeatherController {
 
 	@Operation(
 		summary = "Consulta clima atual por cidade",
-		description = "Consome a API OpenWeather e normaliza a resposta para o contrato da Bear Flow.",
+		description = "Consome a API OpenWeather e normaliza a resposta para o contrato da belis-weather.",
 		security = @SecurityRequirement(name = "bearerAuth")
 	)
 	@ApiResponses({

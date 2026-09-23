@@ -25,12 +25,12 @@ class AuthControllerIntegrationTest {
 
 	@Test
 	void shouldLoginWithValidCredentials() {
-		var request = Map.of("email", "admin@bearflow.local", "password", "password");
+		var request = Map.of("email", "admin@belisweather.local", "password", "password");
 
 		var response = restTemplate.postForEntity("/api/auth/login", request, String.class);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(response.getBody()).contains("admin@bearflow.local");
+		assertThat(response.getBody()).contains("admin@belisweather.local");
 		assertThat(response.getBody()).contains("\"authenticated\":true");
 		assertThat(response.getBody()).contains("accessToken");
 		assertThat(response.getBody()).doesNotContain("password");
@@ -41,7 +41,7 @@ class AuthControllerIntegrationTest {
 
 	@Test
 	void shouldRejectInvalidPassword() {
-		var request = Map.of("email", "admin@bearflow.local", "password", "wrong-password");
+		var request = Map.of("email", "admin@belisweather.local", "password", "wrong-password");
 
 		var response = restTemplate.postForEntity("/api/auth/login", request, String.class);
 
@@ -51,7 +51,7 @@ class AuthControllerIntegrationTest {
 
 	@Test
 	void shouldRejectUnknownEmail() {
-		var request = Map.of("email", "missing@bearflow.local", "password", "password");
+		var request = Map.of("email", "missing@belisweather.local", "password", "password");
 
 		var response = restTemplate.postForEntity("/api/auth/login", request, String.class);
 
@@ -63,7 +63,7 @@ class AuthControllerIntegrationTest {
 	void shouldAccessProtectedMeEndpointWithValidJwt() {
 		var loginResponse = restTemplate.postForEntity(
 			"/api/auth/login",
-			Map.of("email", "admin@bearflow.local", "password", "password"),
+			Map.of("email", "admin@belisweather.local", "password", "password"),
 			LoginResponse.class
 		);
 		var headers = new HttpHeaders();
@@ -72,7 +72,7 @@ class AuthControllerIntegrationTest {
 		var response = restTemplate.exchange("/api/auth/me", HttpMethod.GET, new HttpEntity<>(headers), String.class);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(response.getBody()).contains("admin@bearflow.local");
+		assertThat(response.getBody()).contains("admin@belisweather.local");
 	}
 
 	@Test

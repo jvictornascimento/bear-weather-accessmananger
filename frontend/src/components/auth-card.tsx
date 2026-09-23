@@ -101,7 +101,7 @@ export function AuthCard({ onAuthenticated }: AuthCardProps) {
           <input
             className="mt-2 h-11 w-full rounded-md border border-slate-700 bg-slate-900 px-3 text-sm text-white placeholder:text-slate-500"
             type="email"
-            placeholder="admin@bearflow.local"
+            placeholder="admin@belisweather.local"
             autoComplete="email"
             value={form.email}
             onChange={(event) => updateField("email", event.target.value)}

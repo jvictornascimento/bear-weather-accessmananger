@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.jvictornascimento</groupId>
-	<artifactId>AccessManager</artifactId>
+	<artifactId>belis-weather</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>AccessManager</name>
-	<description>AccessManager</description>
+	<name>belis-weather</name>
+	<description>Travel weather planning and notifications</description>
 	<url/>
 	<licenses>
 		<license/>

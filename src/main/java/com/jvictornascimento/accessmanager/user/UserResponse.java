@@ -9,10 +9,10 @@ public record UserResponse(
 	@Schema(description = "Identificador do usuário.", example = "1")
 	Long id,
 
-	@Schema(description = "Nome completo.", example = "Admin Bear Flow")
+	@Schema(description = "Nome completo.", example = "Admin belis-weather")
 	String name,
 
-	@Schema(description = "Email usado para login.", example = "admin@bearflow.local")
+	@Schema(description = "Email usado para login.", example = "admin@belisweather.local")
 	String email,
 
 	@Schema(description = "Indica se o usuário está ativo.", example = "true")

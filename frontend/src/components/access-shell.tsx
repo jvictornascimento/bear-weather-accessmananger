@@ -15,31 +15,31 @@ export function AccessShell() {
         <div className="space-y-8">
           <div className="inline-flex items-center gap-3 rounded-md border border-orange-500/30 bg-orange-500/10 px-3 py-2 text-sm font-medium text-orange-200">
             <ShieldCheck className="h-4 w-4 text-orange-400" aria-hidden="true" />
-            Bear Flow
+            belis-weather
           </div>
 
           <div className="max-w-2xl space-y-5">
             <h1 className="text-4xl font-semibold tracking-normal text-white md:text-6xl">
-              bear-controlAccess-weather
+              Planeje viagens pelo clima
             </h1>
             <p className="max-w-xl text-base leading-7 text-slate-300 md:text-lg">
-              Acesso seguro com JWT, cadastro de usuarios e consulta de clima em uma experiencia direta para operacao.
+              Crie viagens, acompanhe o tempo no destino e receba recomendacoes para escolher a melhor epoca.
             </p>
           </div>
 
           <div className="grid max-w-2xl gap-3 sm:grid-cols-2">
             <div className="rounded-md border border-slate-800 bg-slate-950/70 p-4">
               <LockKeyhole className="mb-3 h-5 w-5 text-orange-400" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-white">Acesso controlado</h2>
+              <h2 className="text-sm font-semibold text-white">Viagens salvas</h2>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Login com access token e refresh token protegido por cookie HttpOnly.
+                Guarde destinos, datas e preferencias para acompanhar cada plano em um so lugar.
               </p>
             </div>
             <div className="rounded-md border border-slate-800 bg-slate-950/70 p-4">
               <CloudSun className="mb-3 h-5 w-5 text-orange-400" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-white">Clima por cidade</h2>
+              <h2 className="text-sm font-semibold text-white">Alertas climaticos</h2>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Consulta autenticada da previsao atual via API do backend.
+                Consulte previsoes no app e evolua para notificacoes personalizadas no plano premium.
               </p>
             </div>
           </div>

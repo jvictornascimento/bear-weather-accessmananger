@@ -28,11 +28,11 @@ class PasswordSecurityIntegrationTest {
 	void shouldStoreCreatedUserPasswordAsBcryptHash() {
 		userService.create(new CreateUserRequest(
 			"Password Bear",
-			"password.bear@bearflow.local",
+			"password.belis@belisweather.local",
 			"password123"
 		));
 
-		var user = userRepository.findByEmailAndActiveTrue("password.bear@bearflow.local").orElseThrow();
+		var user = userRepository.findByEmailAndActiveTrue("password.belis@belisweather.local").orElseThrow();
 
 		assertThat(user.getPasswordHash()).startsWith("$2a$");
 		assertThat(user.getPasswordHash()).isNotEqualTo("password123");
@@ -42,7 +42,7 @@ class PasswordSecurityIntegrationTest {
 
 	@Test
 	void shouldValidateSeedUserPasswordHash() {
-		var user = userRepository.findByEmailAndActiveTrue("admin@bearflow.local").orElseThrow();
+		var user = userRepository.findByEmailAndActiveTrue("admin@belisweather.local").orElseThrow();
 
 		assertThat(user.getPasswordHash()).startsWith("$2a$");
 		assertThat(passwordEncoder.matches("password", user.getPasswordHash())).isTrue();

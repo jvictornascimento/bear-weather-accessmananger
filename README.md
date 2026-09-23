@@ -1,6 +1,6 @@
-# Bear Flow AccessManager Weather
+# belis-weather
 
-API Spring Boot para demonstrar autenticacao com Spring Security, login com JWT, refresh token em cookie `HttpOnly`, CRUD simples de usuarios e consumo autenticado da OpenWeather por cidade usando Spring Cloud OpenFeign.
+API Spring Boot e frontend Next.js para uma futura plataforma de planejamento de viagens por clima. Hoje o projeto demonstra autenticacao com Spring Security, login com JWT, refresh token em cookie `HttpOnly`, CRUD simples de usuarios e consumo autenticado da OpenWeather por cidade usando Spring Cloud OpenFeign.
 
 O projeto esta em monorepo: o backend fica na raiz e o frontend Next.js fica em `frontend/`. O foco tecnico principal e o backend, e o frontend demonstra o fluxo completo para avaliacao.
 
@@ -86,8 +86,8 @@ Usuarios ficticios para desenvolvimento/testes:
 
 | Email | Senha |
 | --- | --- |
-| `admin@bearflow.local` | `password` |
-| `user@bearflow.local` | `password` |
+| `admin@belisweather.local` | `password` |
+| `user@belisweather.local` | `password` |
 
 ## Rodando localmente
 
@@ -140,7 +140,7 @@ Por padrao, o frontend chama `http://localhost:8080`. Para alterar:
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 npm run dev
 ```
 
-A primeira tela e o login da Bear Flow com opcao de cadastro. O access token fica apenas em memoria no estado do app; o refresh token e controlado pelo backend via cookie `HttpOnly`.
+A primeira tela e o login da belis-weather com opcao de cadastro. O access token fica apenas em memoria no estado do app; o refresh token e controlado pelo backend via cookie `HttpOnly`.
 
 ## Docker
 
@@ -168,9 +168,9 @@ Variaveis uteis no compose:
 
 | Variavel | Default local |
 | --- | --- |
-| `POSTGRES_DB` | `accessmanager` |
-| `POSTGRES_USER` | `accessmanager` |
-| `POSTGRES_PASSWORD` | `accessmanager-local-password` |
+| `POSTGRES_DB` | `belis_weather` |
+| `POSTGRES_USER` | `belis_weather` |
+| `POSTGRES_PASSWORD` | `belis-weather-local-password` |
 | `BACKEND_PORT` | `8080` |
 | `FRONTEND_PORT` | `3000` |
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` |
@@ -215,8 +215,8 @@ Docker:
 
 ```bash
 docker compose config
-docker build -t bear-flow-accessmanager-backend:local .
-docker build -t bear-flow-frontend:local ./frontend
+docker build -t belis-weather-backend:local .
+docker build -t belis-weather-frontend:local ./frontend
 ```
 
 ## Fluxo Completo
@@ -235,7 +235,7 @@ docker build -t bear-flow-frontend:local ./frontend
 curl -i -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "admin@bearflow.local",
+    "email": "admin@belisweather.local",
     "password": "password"
   }'
 ```
@@ -248,8 +248,8 @@ Resposta `200 OK`:
   "accessToken": "eyJhbGciOi...",
   "user": {
     "id": 1,
-    "name": "Bear Flow Admin",
-    "email": "admin@bearflow.local",
+    "name": "belis-weather Admin",
+    "email": "admin@belisweather.local",
     "active": true,
     "createdAt": "2026-01-01T00:00:00",
     "updatedAt": "2026-01-01T00:00:00"
@@ -313,8 +313,8 @@ curl http://localhost:8080/api/users/1
 curl -X PUT http://localhost:8080/api/users/1 \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Bear Flow Admin",
-    "email": "admin@bearflow.local"
+    "name": "belis-weather Admin",
+    "email": "admin@belisweather.local"
   }'
 ```
 

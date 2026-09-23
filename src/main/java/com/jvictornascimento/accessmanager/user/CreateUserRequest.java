@@ -7,12 +7,12 @@ import jakarta.validation.constraints.Size;
 
 @Schema(description = "Dados para cadastrar um usuário.")
 public record CreateUserRequest(
-	@Schema(description = "Nome completo do usuário.", example = "Admin Bear Flow", requiredMode = Schema.RequiredMode.REQUIRED)
+	@Schema(description = "Nome completo do usuário.", example = "Admin belis-weather", requiredMode = Schema.RequiredMode.REQUIRED)
 	@NotBlank(message = "Name is required")
 	@Size(max = 120, message = "Name must have at most 120 characters")
 	String name,
 
-	@Schema(description = "Email único usado para login.", example = "admin@bearflow.local", requiredMode = Schema.RequiredMode.REQUIRED)
+	@Schema(description = "Email único usado para login.", example = "admin@belisweather.local", requiredMode = Schema.RequiredMode.REQUIRED)
 	@NotBlank(message = "Email is required")
 	@Email(message = "Email must be valid")
 	@Size(max = 160, message = "Email must have at most 160 characters")

@@ -1,11 +1,11 @@
 services:
   postgres:
     image: postgres:latest
-    container_name: bear-flow-postgres
+    container_name: belis-weather-postgres
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-accessmanager}
-      POSTGRES_USER: ${POSTGRES_USER:-accessmanager}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-accessmanager-local-password}
+      POSTGRES_DB: ${POSTGRES_DB:-belis_weather}
+      POSTGRES_USER: ${POSTGRES_USER:-belis_weather}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-belis-weather-local-password}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -20,16 +20,16 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: bear-flow-accessmanager-backend:local
-    container_name: bear-flow-backend
+    image: belis-weather-backend:local
+    container_name: belis-weather-backend
     depends_on:
       postgres:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: prod
-      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-accessmanager}
-      DATABASE_USERNAME: ${POSTGRES_USER:-accessmanager}
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-accessmanager-local-password}
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-belis_weather}
+      DATABASE_USERNAME: ${POSTGRES_USER:-belis_weather}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-belis-weather-local-password}
       JWT_SECRET: ${JWT_SECRET:-change-me-local-jwt-secret-with-at-least-32-chars}
       JWT_ACCESS_TOKEN_EXPIRATION_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRATION_MINUTES:-15}
       JWT_REFRESH_TOKEN_EXPIRATION_DAYS: ${JWT_REFRESH_TOKEN_EXPIRATION_DAYS:-7}
@@ -53,8 +53,8 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080}
-    image: bear-flow-frontend:local
-    container_name: bear-flow-frontend
+    image: belis-weather-frontend:local
+    container_name: belis-weather-frontend
     depends_on:
       backend:
         condition: service_healthy

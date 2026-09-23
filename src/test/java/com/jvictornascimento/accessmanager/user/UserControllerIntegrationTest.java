@@ -24,14 +24,14 @@ class UserControllerIntegrationTest {
 	void shouldCreateUserWithoutReturningPassword() {
 		var request = Map.of(
 			"name", "New Bear",
-			"email", "new.bear@bearflow.local",
+			"email", "new.belis@belisweather.local",
 			"password", "password123"
 		);
 
 		var response = restTemplate.postForEntity("/api/users", request, String.class);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
-		assertThat(response.getBody()).contains("new.bear@bearflow.local");
+		assertThat(response.getBody()).contains("new.belis@belisweather.local");
 		assertThat(response.getBody()).doesNotContain("password123");
 		assertThat(response.getBody()).doesNotContain("passwordHash");
 	}
@@ -40,7 +40,7 @@ class UserControllerIntegrationTest {
 	void shouldRejectDuplicatedEmail() {
 		var request = Map.of(
 			"name", "Duplicated Bear",
-			"email", "admin@bearflow.local",
+			"email", "admin@belisweather.local",
 			"password", "password123"
 		);
 
@@ -68,7 +68,7 @@ class UserControllerIntegrationTest {
 	void shouldListGetUpdateAndDeactivateUser() {
 		var createRequest = Map.of(
 			"name", "Flow Bear",
-			"email", "flow.bear@bearflow.local",
+			"email", "flow.belis@belisweather.local",
 			"password", "password123"
 		);
 		var createResponse = restTemplate.postForEntity("/api/users", createRequest, UserResponse.class);
@@ -78,16 +78,16 @@ class UserControllerIntegrationTest {
 
 		var listResponse = restTemplate.getForEntity("/api/users", String.class);
 		assertThat(listResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
-		assertThat(listResponse.getBody()).contains("flow.bear@bearflow.local");
+		assertThat(listResponse.getBody()).contains("flow.belis@belisweather.local");
 
 		var getResponse = restTemplate.getForEntity("/api/users/" + userId, UserResponse.class);
 		assertThat(getResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(getResponse.getBody().name()).isEqualTo("Flow Bear");
 
-		restTemplate.put("/api/users/" + userId, Map.of("name", "Updated Bear", "email", "updated.bear@bearflow.local"));
+		restTemplate.put("/api/users/" + userId, Map.of("name", "Updated Belis", "email", "updated.belis@belisweather.local"));
 		var updatedResponse = restTemplate.getForEntity("/api/users/" + userId, UserResponse.class);
-		assertThat(updatedResponse.getBody().name()).isEqualTo("Updated Bear");
-		assertThat(updatedResponse.getBody().email()).isEqualTo("updated.bear@bearflow.local");
+		assertThat(updatedResponse.getBody().name()).isEqualTo("Updated Belis");
+		assertThat(updatedResponse.getBody().email()).isEqualTo("updated.belis@belisweather.local");
 
 		restTemplate.delete("/api/users/" + userId);
 		var deletedResponse = restTemplate.getForEntity("/api/users/" + userId, String.class);

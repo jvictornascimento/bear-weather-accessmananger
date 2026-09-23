@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bear Flow Access Weather",
-  description: "Controle de acesso e consulta de clima Bear Flow.",
+  title: "belis-weather",
+  description: "Planejamento de viagens com previsao e alertas climaticos personalizados.",
 };
 
 export default function RootLayout({

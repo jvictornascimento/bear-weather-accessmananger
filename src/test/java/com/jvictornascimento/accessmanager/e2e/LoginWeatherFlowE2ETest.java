@@ -34,7 +34,7 @@ class LoginWeatherFlowE2ETest {
 	void shouldLoginAndConsumeWeatherAsAuthenticatedUser() {
 		var login = restTemplate.postForEntity(
 			"/api/auth/login",
-			Map.of("email", "admin@bearflow.local", "password", "password"),
+			Map.of("email", "admin@belisweather.local", "password", "password"),
 			LoginResponse.class
 		);
 

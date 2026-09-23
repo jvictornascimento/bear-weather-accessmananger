@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 
 @Schema(description = "Credenciais usadas para autenticação.")
 public record LoginRequest(
-	@Schema(description = "Email cadastrado do usuário.", example = "admin@bearflow.local", requiredMode = Schema.RequiredMode.REQUIRED)
+	@Schema(description = "Email cadastrado do usuário.", example = "admin@belisweather.local", requiredMode = Schema.RequiredMode.REQUIRED)
 	@NotBlank(message = "Email is required")
 	@Email(message = "Email must be valid")
 	String email,

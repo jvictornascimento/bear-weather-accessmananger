@@ -54,7 +54,7 @@ class WeatherControllerIntegrationTest {
 	private HttpHeaders authenticatedHeaders() {
 		var login = restTemplate.postForEntity(
 			"/api/auth/login",
-			Map.of("email", "admin@bearflow.local", "password", "password"),
+			Map.of("email", "admin@belisweather.local", "password", "password"),
 			LoginResponse.class
 		);
 		var headers = new HttpHeaders();

@@ -36,7 +36,7 @@ class UserMigrationIntegrationTest {
 		var seedUsers = jdbcClient.sql("""
 				select email, password_hash
 				from users
-				where email in ('admin@bearflow.local', 'user@bearflow.local')
+				where email in ('admin@belisweather.local', 'user@belisweather.local')
 				order by email
 				""")
 			.query((rs, rowNum) -> new SeedUserRow(rs.getString("email"), rs.getString("password_hash")))
@@ -44,7 +44,7 @@ class UserMigrationIntegrationTest {
 
 		assertThat(seedUsers)
 			.extracting(SeedUserRow::email)
-			.containsExactly("admin@bearflow.local", "user@bearflow.local");
+			.containsExactly("admin@belisweather.local", "user@belisweather.local");
 		assertThat(seedUsers)
 			.extracting(SeedUserRow::passwordHash)
 			.allSatisfy(passwordHash -> assertThat(passwordHash).startsWith("$2a$"));
